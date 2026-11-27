@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinh nhật Phạm Uyên Vy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ấm áp, dễ thương, không sến
+   IDEA: một tấm thiệp sinh nhật bằng giấy, mở ra là có bánh kem thật để thổi nến
+   PICTURE: chiếc bánh kem SVG lớn với nến lung linh, chạm để thổi
+   COLOUR and TYPE: hồng đào chủ đạo, kem bơ hỗ trợ, đỏ dâu làm điểm nhấn; Baloo 2 + Quicksand
+   LAYOUT: một thiệp giữa màn hình: tiêu đề, bánh, lời chúc gõ từng chữ, nút sửa lời chúc */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffd9e1,#3a1a2a);--card:light-dark(#fffaf3,#4a2236);--ink:light-dark(#4a2233,#ffeef3);
+ --soft:light-dark(#9a5a70,#f5b9cb);--pink:#ff8fab;--berry:#e5446d;--cream:#fff1c9;--line:light-dark(#f3c6d2,#6b3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 Quicksand,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 12% 18%,#ffffff55 0 6px,transparent 7px),radial-gradient(circle at 82% 30%,#ffffff44 0 9px,transparent 10px),radial-gradient(circle at 30% 85%,#ffffff40 0 5px,transparent 6px),radial-gradient(circle at 70% 75%,#ffffff33 0 7px,transparent 8px);background-size:340px 340px}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(20px,5vw,48px) 16px 40px}
+.card{background:var(--card);border-radius:28px;padding:clamp(22px,5vw,40px);box-shadow:0 18px 0 -6px var(--line),0 30px 60px -20px #c2407055;position:relative;text-align:center}
+.date{display:inline-block;font-weight:700;color:var(--berry);background:light-dark(#ffe4ea,#5a2a40);padding:4px 14px;border-radius:99px;font-size:14px}
+h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(34px,8vw,52px);line-height:1.05;margin:14px 0 4px;text-wrap:balance}
+h1 .name{color:var(--berry)}
+.age{font-family:'Baloo 2';font-weight:700;color:var(--soft);font-size:20px;margin:0}
+.fig{position:relative;margin:12px auto 4px;width:min(100%,360px);aspect-ratio:1/1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fig svg{width:100%;height:100%;display:block}
+.hint{font-weight:700;color:var(--soft);font-size:15px;min-height:24px;margin:0}
+.flame{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+.flame:nth-of-type(2n){animation-duration:.42s}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
+.out .flame{animation:none;opacity:0;transition:opacity .3s}
+.smoke{opacity:0}.out .smoke{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+.msg{text-align:left;margin:18px 0 0;padding:20px;border:2px dashed var(--line);border-radius:20px;min-height:120px;white-space:pre-wrap;font-weight:600}
+.msg .caret{display:inline-block;width:2px;height:1.1em;background:var(--berry);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sign{text-align:right;font-family:'Baloo 2';font-weight:700;color:var(--berry);font-size:20px;margin:10px 4px 0;min-height:30px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+button{font:700 16px Quicksand,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:0;cursor:pointer;background:var(--berry);color:#fff;box-shadow:0 4px 0 #b52d52}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #b52d52}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.edit{display:none;text-align:left;margin-top:22px;padding-top:20px;border-top:2px dashed var(--line)}
+.edit.on{display:block}
+label{display:block;font-weight:700;font-size:14px;color:var(--soft);margin:12px 0 4px}
+input,textarea{width:100%;font:600 16px Quicksand,sans-serif;color:var(--ink);background:light-dark(#fff,#3a1a2a);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}.msg .caret{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+ <div class="card">
+  <span class="date" id="dateTxt">28 · 11</span>
+  <h1>Chúc mừng sinh nhật<br><span class="name" id="nameTxt">Phạm Uyên Vy</span></h1>
+  <p class="age" id="ageTxt">29 tuổi rồi nè 🎀</p>
+
+  <div class="fig" id="cake" role="button" tabindex="0" aria-label="Chạm để thổi nến">
+   <svg viewBox="0 0 360 360" aria-hidden="true">
+    <ellipse cx="180" cy="322" rx="150" ry="18" fill="#e5446d" opacity=".15"/>
+    <ellipse cx="180" cy="312" rx="140" ry="20" fill="#fff" stroke="#f3c6d2" stroke-width="3"/>
+    <!-- tầng dưới -->
+    <path d="M60 230 v70 q0 14 120 14 q120 0 120 -14 v-70z" fill="#ff8fab"/>
+    <ellipse cx="180" cy="230" rx="120" ry="16" fill="#ffb3c6"/>
+    <path d="M60 232 q15 26 30 0 q15 26 30 0 q15 26 30 0 q15 26 30 0 q15 26 30 0 q15 26 30 0 q15 26 30 0 q15 26 30 0" fill="#fff1c9"/>
+    <path d="M60 250 v50 q0 14 30 14 v-64z" fill="#fff" opacity=".18"/>
+    <!-- tầng trên -->
+    <path d="M100 160 v68 q0 12 80 12 q80 0 80 -12 v-68z" fill="#fff1c9"/>
+    <ellipse cx="180" cy="160" rx="80" ry="12" fill="#fff8e4"/>
+    <path d="M100 162 q10 22 20 0 q10 22 20 0 q10 22 20 0 q10 22 20 0 q10 22 20 0 q10 22 20 0 q10 22 20 0 q10 22 20 0" fill="#ff8fab"/>
+    <!-- dâu -->
+    <g id="berries"></g>
+    <!-- chấm trang trí -->
+    <g fill="#fff" opacity=".8"><circle cx="95" cy="280" r="4"/><circle cx="140" cy="292" r="4"/><circle cx="220" cy="292" r="4"/><circle cx="265" cy="280" r="4"/><circle cx="180" cy="296" r="4"/></g>
+    <g fill="#e5446d" opacity=".55"><circle cx="130" cy="205" r="3.5"/><circle cx="180" cy="212" r="3.5"/><circle cx="230" cy="205" r="3.5"/></g>
+    <!-- nến -->
+    <g id="candles"></g>
+   </svg>
+  </div>
+  <p class="hint" id="hint">Ước một điều rồi chạm vào bánh để thổi nến nha ✨</p>
+
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <p class="sign" id="sign"></p>
+
+  <div class="row">
+   <button class="ghost" id="again">Thắp nến lại</button>
+  </div>
+ </div>
+</div>
+<script>
+{
+const DEF={name:'Phạm Uyên Vy',age:'29',sign:'— Em trai Hải',
+ msg:'Sinh nhật vui vẻ nha chị Hai! 🎂\n\nTuổi 29, em chỉ mong chị khỏe hơn mỗi ngày, ăn ngon ngủ ngon và bớt mệt đi. Mấy chuyện khác cứ từ từ, có sức khỏe rồi tính.\n\nChúc chị năm nay có thật nhiều chuyện vui, cười nhiều hơn lo, gặp toàn người tốt với mình. Có gì cần thì cứ kêu em, em lúc nào cũng ở đây. Thương chị!'};
+const data={...DEF};
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// dâu tây trên bánh
+$('berries').innerHTML=[120,150,180,210,240].map((x,i)=>`<g transform="translate(${x} ${152+(i%2)*4})"><path d="M0 -10 q10 2 9 10 q-3 10 -9 12 q-6 -2 -9 -12 q-1 -8 9 -10z" fill="#e5446d"/><path d="M-5 -10 l5 -5 l5 5" fill="none" stroke="#5aa469" stroke-width="3" stroke-linecap="round"/><circle cx="-3" cy="-2" r="1.2" fill="#fff1c9"/><circle cx="3" cy="3" r="1.2" fill="#fff1c9"/></g>`).join('');
+
+function drawCandles(){
+ const n=Math.min(Math.max(parseInt(data.age)||5,1),9)>5?5:Math.min(Math.max(parseInt(data.age)||5,1),5);
+ const cols=['#7fc8f8','#ffd166','#b8e0a8','#c9a7f5','#ffadc6'];
+ const gap=26,start=180-gap*(n-1)/2;
+ $('candles').innerHTML=Array.from({length:n},(_,i)=>{const x=start+i*gap;return `<g>
+  <rect x="${x-5}" y="96" width="10" height="56" rx="4" fill="${cols[i%5]}"/>
+  <path d="M${x-5} 108 l10 -6 M${x-5} 124 l10 -6 M${x-5} 140 l10 -6" stroke="#fff" stroke-width="3" opacity=".7"/>
+  <line x1="${x}" y1="96" x2="${x}" y2="88" stroke="#4a2233" stroke-width="2"/>
+  <g class="flame"><ellipse cx="${x}" cy="76" rx="9" ry="15" fill="#ffd166" opacity=".35"/><path d="M${x} 62 q9 12 6 20 q-2 6 -6 6 q-4 0 -6 -6 q-3 -8 6 -20z" fill="#ffb703"/><path d="M${x} 72 q4 6 3 10 q-1 3 -3 3 q-2 0 -3 -3 q-1 -4 3 -10z" fill="#fff4c2"/></g>
+  <path class="smoke" d="M${x} 84 q-6 -8 0 -16 q6 -8 0 -16" fill="none" stroke="#b9a3ad" stroke-width="3" stroke-linecap="round"/>
+ </g>`}).join('');
+}
+
+let typing=null,blown=false;
+function render(){
+ $('nameTxt').textContent=data.name||'bạn';
+ $('ageTxt').textContent=data.age?`${data.age} tuổi rồi nè 🎀`:'Tuổi mới thật vui nha 🎀';
+ drawCandles();
+ $('msg').innerHTML='<span class="caret"></span>';$('sign').textContent='';
+ $('cake').classList.remove('out');blown=false;
+ $('hint').textContent='Ước một điều rồi chạm vào bánh để thổi nến nha ✨';
+}
+function typeMsg(){
+ clearInterval(typing);
+ const box=$('msg'),txt=[...data.msg];let i=0;
+ if(reduce){box.textContent=data.msg;$('sign').textContent=data.sign;return}
+ box.innerHTML='';const t=document.createTextNode('');const c=document.createElement('span');c.className='caret';box.append(t,c);
+ typing=setInterval(()=>{t.data+=txt[i++]||'';if(i>=txt.length){clearInterval(typing);c.remove();$('sign').textContent=data.sign}},38);
+}
+function blow(){
+ if(blown)return;blown=true;
+ $('cake').classList.add('out');
+ $('hint').textContent='Yayyy! Điều ước sẽ thành sự thật 💖';
+ burst();setTimeout(typeMsg,500);
+}
+$('cake').addEventListener('click',blow);
+$('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+$('again').addEventListener('click',()=>{clearInterval(typing);render()});
+
+// pháo giấy
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};
+const ro=new ResizeObserver(size);ro.observe(document.body);size();
+function burst(){
+ if(reduce)return;
+ const cols=['#ff8fab','#e5446d','#ffd166','#7fc8f8','#b8e0a8','#c9a7f5'],W=cv.width,H=cv.height,d=devicePixelRatio;
+ for(let i=0;i<160;i++)parts.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*16*d,vy:(-Math.random()*14-4)*d,r:(4+Math.random()*5)*d,c:cols[i%cols.length],a:Math.random()*6,s:Math.random()<.4,life:0});
+ if(!raf)loop();
+}
+function loop(){
+ cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;
+ parts.forEach(p=>{p.vy+=.35*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.15;p.life++;
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
+  if(p.s){cx.beginPath();cx.arc(0,0,p.r*.6,0,7);cx.fill()}else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+ parts=parts.filter(p=>p.y<cv.height+40&&p.life<400);
+ raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null);
+}
+render();
+}
+</script>
+</body>
+</html>
