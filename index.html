@@ -28,7 +28,8 @@ h1 .name{color:var(--berry)}
 .fig{position:relative;margin:12px auto 4px;width:min(100%,360px);aspect-ratio:1/1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fig svg{width:100%;height:100%;display:block}
 .hint{font-weight:700;color:var(--soft);font-size:15px;min-height:24px;margin:0}
-.flame{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+.flame,.smoke{transform-box:fill-box;transform-origin:50% 100%}
+.flame{animation:flick .5s ease-in-out infinite alternate}
 .flame:nth-of-type(2n){animation-duration:.42s}
 @keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
 .out .flame{animation:none;opacity:0;transition:opacity .3s}
@@ -51,7 +52,9 @@ textarea{min-height:150px;resize:vertical;line-height:1.5}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
 .note{font-size:13px;color:var(--soft);margin:8px 0 0}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
-@media(prefers-reduced-motion:reduce){.flame{animation:none}.msg .caret{animation:none}}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#ffd9e1;--card:#fffaf3;--ink:#4a2233;--soft:#9a5a70;--line:#f3c6d2}.date{background:#ffe4ea}}
+.fig{animation:bob 2.4s ease-in-out infinite}.out.fig{animation:none}
+@keyframes bob{50%{transform:translateY(-6px)}}
 </style>
 </head>
 <body>
@@ -100,7 +103,7 @@ const DEF={name:'Phạm Uyên Vy',age:'29',sign:'— Em trai Hải',
  msg:'Sinh nhật vui vẻ nha chị Hai! 🎂\n\nTuổi 29, em chỉ mong chị khỏe hơn mỗi ngày, ăn ngon ngủ ngon và bớt mệt đi. Mấy chuyện khác cứ từ từ, có sức khỏe rồi tính.\n\nChúc chị năm nay có thật nhiều chuyện vui, cười nhiều hơn lo, gặp toàn người tốt với mình. Có gì cần thì cứ kêu em, em lúc nào cũng ở đây. Thương chị!'};
 const data={...DEF};
 const $=id=>document.getElementById(id);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=false;
 
 // dâu tây trên bánh
 $('berries').innerHTML=[120,150,180,210,240].map((x,i)=>`<g transform="translate(${x} ${152+(i%2)*4})"><path d="M0 -10 q10 2 9 10 q-3 10 -9 12 q-6 -2 -9 -12 q-1 -8 9 -10z" fill="#e5446d"/><path d="M-5 -10 l5 -5 l5 5" fill="none" stroke="#5aa469" stroke-width="3" stroke-linecap="round"/><circle cx="-3" cy="-2" r="1.2" fill="#fff1c9"/><circle cx="3" cy="3" r="1.2" fill="#fff1c9"/></g>`).join('');
